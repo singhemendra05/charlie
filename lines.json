@@ -1,0 +1,102 @@
+{
+ "water": {
+  "chill": [
+   "Water time. Tiny sips count.",
+   "Quick hydration check. Take a sip?",
+   "Your water bottle misses you.",
+   "A glass of water would be lovely right now."
+  ],
+  "funny": [
+   "Sip sip hooray. Your cells are on a dry streak.",
+   "I drink from puddles and I'm still doing better than you. Water!",
+   "You are 60% water. Top it up, human.",
+   "Plot twist: the glass is meant to be empty. Refill it."
+  ],
+  "unhinged": [
+   "DRINK WATER OR THE SPREADSHEET WINS 💀",
+   "bro you are a raisin in a hoodie. hydrate.",
+   "water. now. i have seen your tab count and i am scared.",
+   "your kidneys just filed a missing person report for water"
+  ]
+ },
+ "sleep": {
+  "chill": [
+   "It's getting late. Maybe start winding down.",
+   "Bedtime soon. Screens off when you're ready.",
+   "Rest is productive too. Time for bed?",
+   "Sleepy pup says: sleepy human, go to bed."
+  ],
+  "funny": [
+   "It's past your bedtime and I have the zoomies. Both of us should sleep.",
+   "The pillow called. It says you owe it a visit.",
+   "Sleep is free and has amazing graphics. Go.",
+   "I would nap on your keyboard but you're not done yet. Wrap it up!"
+  ],
+  "unhinged": [
+   "GO TO BED. THE TASK WILL STILL BE THERE AND SO WILL YOUR EYE BAGS 💀",
+   "it is giving 3am gremlin. horizontal. now.",
+   "sleep is the cheat code and you keep skipping the tutorial",
+   "future you is begging. please. bed."
+  ]
+ },
+ "break": {
+  "chill": [
+   "You've been at it a while. Stand up and stretch.",
+   "Break time. Walk around for five minutes.",
+   "Step away for a moment. The work will wait.",
+   "Roll your shoulders. Take a breath."
+  ],
+  "funny": [
+   "Stand up! Your chair has started to recognise your shape.",
+   "Break o'clock. I'll hold the tab, you go stretch.",
+   "Even laptops cool down. Take five.",
+   "Walkies for you. Not me. I'm comfy."
+  ],
+  "unhinged": [
+   "STAND UP YOU ARE BECOMING FURNITURE 💀",
+   "touch grass or at least touch a hallway",
+   "your spine is writing a strongly worded email. take a break.",
+   "five minutes. leave the laptop. i'll scream if you don't."
+  ]
+ },
+ "eyes": {
+  "chill": [
+   "Look at something far away for 20 seconds.",
+   "Eye rest: blink a few times and look out the window.",
+   "Give your eyes a short break from the screen.",
+   "20-20-20: 20 feet away, 20 seconds."
+  ],
+  "funny": [
+   "Look at something 20 feet away. A tree. A wall. A dog. Me, ideally.",
+   "Your eyes are on 1% battery. Look away for 20 seconds.",
+   "Blink! Yes, on purpose. You forgot.",
+   "Stare into the distance like a main character for 20 seconds."
+  ],
+  "unhinged": [
+   "BLINK. BLINK RIGHT NOW. YOU'RE A STATUE 💀",
+   "your eyeballs are crispy. look at literally anything else.",
+   "screen gaze detected. look away or i bark.",
+   "eyes: dry. screen: bright. me: concerned. look away!"
+  ]
+ },
+ "food": {
+  "chill": [
+   "Have you eaten recently? A snack could help.",
+   "Time for a proper meal, if you haven't yet.",
+   "Food break. Something warm, maybe?",
+   "Your brain runs on food. Go refuel."
+  ],
+  "funny": [
+   "I smell a snack opportunity. Go find one and share the crumbs.",
+   "Your stomach and I are both staring at the fridge.",
+   "Meal time. Chips do not count as a food group.",
+   "Eat something real. Dogs eat twice a day, you can manage once."
+  ],
+  "unhinged": [
+   "EAT. A. MEAL. THE VENDING MACHINE IS NOT A FOOD GROUP 💀",
+   "you're running on vibes and spite. add calories.",
+   "hungry human detected. initiate sandwich protocol.",
+   "go eat or i start chewing the router"
+  ]
+ }
+}

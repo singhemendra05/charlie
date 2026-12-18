@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charlie desktop pet</title>
+<meta name="claude:search" content="Charlie is a pixel-art German Shepherd puppy desktop pet that lives in a corner of a mock desktop. You chat with him, give text commands, get funny water, sleep, break, eye and food reminders, run focus and Pomodoro study modes, walk him on a leash, play fetch and six mini games, feed him treats and keep a to-do list. Similar to a Tamagotchi or a Shimeji desktop mascot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <canvas id="logoDog" width="32" height="30" aria-hidden="true"></canvas>
+    <div>
+      <h1>Charlie</h1>
+      <p>Pixel German Shepherd pup</p>
+    </div>
+  </div>
+  <div class="chips">
+    <span class="chip" id="chipLevel" data-feat="friendship">Lv 1</span>
+    <span class="chip" id="chipStreak" data-feat="streak">Day 1</span>
+    <span class="chip" id="chipTreats" data-feat="treats">3 treats</span>
+    <label class="sw dnd"><input type="checkbox" id="dnd"><span class="knob" aria-hidden="true"></span><span>Do not disturb</span></label>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="stage-wrap" aria-label="Charlie's desktop">
+    <div id="stage" class="stage">
+      <div id="status" class="status"></div>
+      <div id="fakeWin" class="fakewin" aria-hidden="true"></div>
+      <svg id="leashSvg" class="leash" aria-hidden="true"><path id="leashPath" d=""/><circle id="leashHand" r="7" cx="-20" cy="-20"/></svg>
+      <div id="stageItems" class="items"></div>
+      <div id="dog" class="dog" role="button" tabindex="0" aria-label="Charlie. Click to pet him or nudge him awake.">
+        <div id="dogfx" class="dogfx"><canvas id="dogCanvas" width="32" height="30"></canvas></div>
+      </div>
+      <div id="bubble" class="bubble" hidden></div>
+      <div id="nudgeBanner" class="banner" hidden></div>
+      <div id="toast" class="toast" hidden></div>
+      <div class="taskbar" id="taskbar">
+        <span class="tb-label">Pretend I am in</span>
+        <div class="tb-btns" id="ctxBtns" role="group" aria-label="Active window"></div>
+        <button class="btn small" id="cornerBtn" type="button">Corner: left</button>
+      </div>
+      <div id="gameLayer" class="gamelayer" hidden>
+        <div class="gamecard" role="dialog" aria-modal="true" aria-labelledby="gameTitle">
+          <div class="gamehead"><h2 id="gameTitle">Game</h2><button class="btn small" id="gameExit" type="button">Exit</button></div>
+          <div id="gameBody" class="gamebody"></div>
+        </div>
+      </div>
+    </div>
+    <p class="stagenote">This page is Charlie's mock desktop. Install it from the Claude desktop app and he can roam your whole screen on top of other apps.</p>
+  </section>
+
+  <aside class="panel">
+    <nav class="tabs" role="tablist" aria-label="Charlie sections">
+      <button role="tab" data-tab="chat" aria-selected="true">Chat</button>
+      <button role="tab" data-tab="nudge" aria-selected="false">Nudges</button>
+      <button role="tab" data-tab="modes" aria-selected="false">Modes</button>
+      <button role="tab" data-tab="play" aria-selected="false">Play</button>
+      <button role="tab" data-tab="extras" aria-selected="false">Extras</button>
+      <button role="tab" data-tab="switches" aria-selected="false">Switches</button>
+    </nav>
+
+    <section id="tab-chat" class="tabpanel" role="tabpanel">
+      <div class="sechead"><h2>Chat with Charlie</h2><button class="btn small ghost" data-secoff="chat" type="button">Turn all off</button></div>
+      <div id="chatLog" class="chatlog" aria-live="polite"></div>
+      <div id="quick" class="chiprow"></div>
+      <form id="chatForm" class="row">
+        <input id="chatInput" type="text" autocomplete="off" placeholder="Say hi, or try: fetch, sit, timer 10 tea" aria-label="Message for Charlie">
+        <button class="btn primary" type="submit">Send</button>
+      </form>
+    </section>
+
+    <section id="tab-nudge" class="tabpanel" role="tabpanel" hidden>
+      <div class="sechead"><h2>Nudge mode</h2><button class="btn small ghost" data-secoff="nudge" type="button">Turn all off</button></div>
+      <fieldset class="vibe">
+        <legend>Vibe</legend>
+        <label><input type="radio" name="vibe" value="chill"><span>Chill</span></label>
+        <label><input type="radio" name="vibe" value="funny"><span>Funny</span></label>
+        <label><input type="radio" name="vibe" value="unhinged"><span>Unhinged</span></label>
+      </fieldset>
+      <div id="nudgeList" class="nudgelist"></div>
+
+      <div class="card" data-feat="myLines">
+        <h3>My own lines</h3>
+        <form id="lineForm" class="row wrap">
+          <select id="lineType" aria-label="Reminder type"></select>
+          <input id="lineText" type="text" maxlength="120" placeholder="Write a line Charlie will say" aria-label="Your line">
+          <button class="btn" type="submit">Add</button>
+        </form>
+        <ul id="lineList" class="list"></ul>
+      </div>
+
+      <div class="card" data-feat="timers">
+        <h3>Custom timers</h3>
+        <form id="timerForm" class="row wrap">
+          <input id="timerLabel" type="text" maxlength="40" placeholder="Label, like tea" aria-label="Timer label">
+          <input id="timerMin" type="number" min="1" max="720" value="10" aria-label="Minutes">
+          <span class="unit">min</span>
+          <button class="btn" type="submit">Start</button>
+        </form>
+        <ul id="timerList" class="list"></ul>
+      </div>
+    </section>
+
+    <section id="tab-modes" class="tabpanel" role="tabpanel" hidden>
+      <div class="sechead"><h2>Modes</h2><button class="btn small ghost" data-secoff="modes" type="button">Turn all off</button></div>
+      <div class="card" data-feat="focus">
+        <h3>Focus mode</h3>
+        <p>Charlie goes silent and sits in his corner. No nudges, no chatter. He stays put until you nudge him by clicking him.</p>
+        <button class="btn primary" id="focusBtn" type="button">Start focus mode</button>
+      </div>
+      <div class="card" data-feat="study">
+        <h3>Study with me</h3>
+        <p>Charlie puts on his glasses and runs a Pomodoro timer with you.</p>
+        <div class="pomo">
+          <div id="pomoTime" class="pomotime">25:00</div>
+          <div id="pomoPhase" class="pomophase">Ready</div>
+        </div>
+        <div class="fields">
+          <label>Work <input id="pomoWork" type="number" min="1" max="120" value="25"> min</label>
+          <label>Break <input id="pomoBreak" type="number" min="1" max="60" value="5"> min</label>
+          <label>Sessions <input id="pomoGoal" type="number" min="1" max="12" value="4"></label>
+        </div>
+        <div class="row wrap">
+          <button class="btn primary" id="pomoStart" type="button">Start</button>
+          <button class="btn" id="pomoPause" type="button">Pause</button>
+          <button class="btn ghost" id="pomoReset" type="button">Reset</button>
+        </div>
+        <p id="pomoCount" class="meta" data-feat="sessions"></p>
+      </div>
+    </section>
+
+    <section id="tab-play" class="tabpanel" role="tabpanel" hidden>
+      <div class="sechead"><h2>Play</h2><button class="btn small ghost" data-secoff="play" type="button">Turn all off</button></div>
+      <div class="card" data-feat="leash">
+        <h3>Walk mode</h3>
+        <p>Move your cursor over his desktop. Charlie is on a leash and walks or runs to match your speed.</p>
+        <button class="btn primary" id="leashBtn" type="button">Start walk</button>
+      </div>
+      <div class="card" data-feat="fetch">
+        <h3>Fetch</h3>
+        <p>He catches the ball and brings it back.</p>
+        <div class="row wrap">
+          <button class="btn primary" id="ballBtn" type="button">Throw ball</button>
+          <label class="chk"><input type="checkbox" id="clickThrow"> Click the desktop to aim</label>
+        </div>
+      </div>
+      <div class="card" data-feat="tricks">
+        <h3>Tricks</h3>
+        <div id="trickRow" class="chiprow"></div>
+      </div>
+      <div class="card">
+        <h3>Mini games</h3>
+        <div id="gameGrid" class="gamegrid"></div>
+      </div>
+    </section>
+
+    <section id="tab-extras" class="tabpanel" role="tabpanel" hidden>
+      <div class="sechead"><h2>Extras</h2><button class="btn small ghost" data-secoff="extras" type="button">Turn all off</button></div>
+      <div class="card" data-feat="bars">
+        <h3>How is he?</h3>
+        <div class="bars" id="bars"></div>
+      </div>
+      <div class="card">
+        <div class="row wrap">
+          <button class="btn primary" id="petBtn" type="button" data-feat="petting">Pet Charlie</button>
+          <button class="btn" id="feedBtn" type="button" data-feat="treats">Give a treat</button>
+        </div>
+      </div>
+      <div class="card" data-feat="friendship">
+        <h3>Friendship</h3>
+        <div class="levelrow"><strong id="lvName">Pup</strong><span id="lvNum" class="meta"></span></div>
+        <div class="meter"><span id="xpFill"></span></div>
+        <p id="xpText" class="meta"></p>
+      </div>
+      <div class="card" data-feat="streak">
+        <h3>Daily streak</h3>
+        <p id="streakText"></p>
+      </div>
+      <div class="card">
+        <h3>Wardrobe</h3>
+        <p class="meta" id="wardNote"></p>
+        <div class="ward"><span>Hats</span><div id="hatRow" class="chiprow"></div></div>
+        <div class="ward"><span>Collars</span><div id="collarRow" class="chiprow"></div></div>
+      </div>
+      <div class="card" data-feat="todo">
+        <h3>To-do list</h3>
+        <p class="meta">Finish a task and Charlie gives you a treat to hand out.</p>
+        <form id="todoForm" class="row">
+          <input id="todoText" type="text" maxlength="80" placeholder="Add a task" aria-label="New task">
+          <button class="btn" type="submit">Add</button>
+        </form>
+        <ul id="todoList" class="list todo"></ul>
+      </div>
+      <div class="card" data-feat="recap">
+        <h3>End-of-day recap</h3>
+        <div class="row wrap">
+          <button class="btn" id="recapBtn" type="button">Show today's recap</button>
+          <label class="chk">Auto at <input type="time" id="recapAt" value="21:00"></label>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-switches" class="tabpanel" role="tabpanel" hidden>
+      <div class="sechead"><h2>Switches</h2></div>
+      <div class="card">
+        <label class="sw"><input type="checkbox" id="dnd2"><span class="knob" aria-hidden="true"></span><span>Do not disturb (master)</span></label>
+        <p class="meta">Stops every unprompted nudge, whine and pop-up. Chat and your own commands still work.</p>
+      </div>
+      <div id="switchList"></div>
+      <div class="card">
+        <h3>Reset</h3>
+        <div class="row wrap">
+          <button class="btn" id="resetSettings" type="button">Reset settings</button>
+          <button class="btn danger" id="resetAll" type="button">Erase everything</button>
+        </div>
+        <p class="meta">Settings are saved in this browser, so Charlie remembers them next time.</p>
+      </div>
+    </section>
+  </aside>
+</main>
+
+<div id="modal" class="modal" hidden>
+  <div class="modalcard" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 id="modalTitle"></h2>
+    <div id="modalBody"></div>
+    <div id="modalActions" class="row wrap"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
