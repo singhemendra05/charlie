@@ -60,7 +60,7 @@ TOOLS = [
      "description": "Download a web page and return its readable text (first ~6000 characters). Use it to look things up yourself when the user wants an answer, not a tab.",
      "input_schema": {"type": "object", "properties": {"url": {"type": "string"}}, "required": ["url"]}},
     {"name": "charlie",
-     "description": "Make Charlie, the pixel German Shepherd desktop pet, do something. Pass a plain command such as 'fetch', 'sit', 'zoomies', "
+     "description": "Make Charlie, the pixel Rottweiler-Husky mix desktop pet, do something. Pass a plain command such as 'fetch', 'sit', 'zoomies', "
                     "'spin', 'sleep', 'go home', 'follow me', 'timer 10 tea', 'study 25/5/4', 'focus mode', 'do not disturb on', 'status'.",
      "input_schema": {"type": "object", "properties": {"command": {"type": "string"}}, "required": ["command"]}},
 ]

@@ -1,4 +1,4 @@
-/* Charlie, a pixel German Shepherd desktop pet. Plain JS, no libraries. */
+/* Charlie, a pixel Rottweiler-Husky mix desktop pet. Plain JS, no libraries. */
 (() => {
 'use strict';
 
@@ -384,7 +384,7 @@ const CHAT = {
   sad: [/sad|stressed|anxious|bad day|tired|exhausted|overwhelmed|cry|lonely|burnt/, ['hey, i\'m here. want a quiet sit together? say "focus mode"', 'rough one huh. water, stretch, then one tiny task. i believe in you', 'you don\'t have to be productive to be loved. also i love you', 'sending a big pup lean. one thing at a time okay']],
   hungry: [/i'?m hungry|i am hungry|lunch|dinner|snack/, ['go eat something real, i\'ll wait', 'feed the human first, then me', 'food is a valid use of time, no cap']],
   joke: [/joke|funny/, ['what do you call a pile of kittens? a meowtain. sorry i\'m a dog', 'why did the dog sit in the shade? he didn\'t want to be a hot dog', 'i told my human a joke about a bone. it was humerus']],
-  who: [/who are you|your name|what are you/, ['i\'m Charlie, a certified good boy in 32 by 30 pixels', 'Charlie. german shepherd pup. professional nudger']],
+  who: [/who are you|your name|what are you/, ['i\'m Charlie, a certified good boy in 32 by 30 pixels', 'Charlie. rottweiler-husky mix pup. professional nudger']],
   bad: [/bad (dog|boy)|stupid|dumb|hate you|shut up/, ['bro that hurt my pixels', 'rude. i\'m choosing to forgive you after a treat', '*ears droop* ok...']],
   bye: [/bye|goodnight|good night|gtg|see you|cya/, ['later! i\'ll guard the corner', 'night night. i\'ll be here, being a good boy', 'peace out, hydrate first']],
   lol: [/lol|lmao|haha|funny|😂/, ['😂 i\'m just built different', 'that was the joke, yes', 'we are so back']],

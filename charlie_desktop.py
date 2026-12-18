@@ -1,4 +1,4 @@
-"""Charlie, the pixel German Shepherd pup, on your real Windows desktop.
+"""Charlie, the pixel Rottweiler-Husky mix pup, on your real Windows desktop.
 
 Run:  pythonw charlie_desktop.py   (or double-click run_charlie.bat)
 Pure Python standard library (tkinter). Right-click Charlie for the menu.
@@ -286,7 +286,7 @@ CHAT = [
     (r"bored", ["say zoomies. i dare you", "we could do a study session? glasses look good on me"]),
     (r"sad|stressed|anxious|bad day|tired|exhausted|overwhelmed|lonely", ["hey, i'm here. want a quiet sit together? say focus mode", "rough one huh. water, stretch, then one tiny task", "you don't have to be productive to be loved. also i love you"]),
     (r"joke", ["what do you call a pile of kittens? a meowtain. sorry i'm a dog", "i told my human a joke about a bone. it was humerus"]),
-    (r"who are you|your name", ["Charlie. german shepherd pup. professional nudger"]),
+    (r"who are you|your name", ["Charlie. rottweiler-husky mix pup. professional nudger"]),
     (r"bye|goodnight|good night|gtg", ["later! i'll guard the corner", "night night. hydrate first"]),
 ]
 FALLBACK = ["ok fr fr", "say more, i'm listening with both floppy ears", "valid. try a command like sit or zoomies", "no thoughts, just vibes", "bark. (translation: i agree)"]

@@ -1,6 +1,6 @@
 # Charlie 🐾
 
-Charlie is a pixel-art German Shepherd puppy who lives on your desktop. He helps you stay healthy, focused and productive, and with AI turned on he can chat with you and do tasks on your PC.
+Charlie is a pixel-art Rottweiler-Husky mix puppy who lives on your desktop. He helps you stay healthy, focused and productive, and with AI turned on he can chat with you and do tasks on your PC.
 
 Charlie sits above your windows in a corner of the screen, follows your cursor, plays fetch and naps when you're idle. Behind the cute look is a practical assistant: he reminds you to drink water and rest your eyes, runs timers and study sessions, and with an AI model connected he can answer questions, open apps, search the web and run tasks on your computer. Each PC command needs your approval before it runs.
 
